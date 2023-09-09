@@ -18,7 +18,7 @@ Follow the next steps carefully!
 
 Now it's time to test all these settings. Open a teminal window in PlatformIO and type `pio run`. This will compile all environments defined in `platformio.ini` including your newly defined environments. If everything is setup correct, no failure should be reported.
 
-
-board.json fehlt noch
-device.json fehlt noch
-mobiflight_type fehlt noch
+es fehlt noch:
+* board.json
+*device.json
+*mobiflight_type
