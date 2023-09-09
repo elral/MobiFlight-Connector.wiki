@@ -10,9 +10,10 @@ Follow the next steps carefully!
 5. Adapt the include path's from `MyCustomClass.cpp`, `MFCustomDevice.h` and `MFCustomDevice.cpp` from `#include MyCustomClass.h` to `#include YourChangedName.h`
 6. Adapt the `YourChangedName_platformio.ini`:
   * Decide which board should be supported. The _template is set up for the Mega and Pico. Is one of them is not needed, delete this part which is called in the following _environment_.
-  * rename each required environment from `[env:mobiflight_template_mega]` to your custom device. It should be like [env:YourName_YourCustomDevice_board]
-  * `-I./CustomDevices/_template` under `build_flags` to your choosed folder name for all environments.
-  * `+<../CustomDevices/_template>` under `build_src_filter` to your choosed folder name for all environments.
+  * rename each required environment from `[env:mobiflight_template_mega]` to your custom device. It should be like `[env:YourName_YourCustomDevice_board]`
+  * change `-I./CustomDevices/_template` under `build_flags` to your choosed folder name for all environments.
+  * change `+<../CustomDevices/_template>` under `build_src_filter` to your choosed folder name for all environments.
+  * change `'-DMOBIFLIGHT_TYPE="Mobiflight Template Mega"'` to your needs. It should be like '-DMOBIFLIGHT_TYPE="YourName YourDevice board"'. This is important and this must match with "MobiFlightType" within the .json files (see below)
 7. Adapt the `platformio.ini`:
   * add your `YourChangedName_platformio.ini` under `extra_configs =` with the complete path, like `./CustomDevices/YourFolderName/YourDeviceNameFolder/YourChangedName_platformio.ini`
 
@@ -20,5 +21,5 @@ Now it's time to test all these settings. Open a teminal window in PlatformIO an
 
 es fehlt noch:
 * board.json
-*device.json
-*mobiflight_type
+* device.json
+* mobiflight_type
