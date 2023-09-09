@@ -1,1 +1,3 @@
-1st entry in sidebar
+## Installation
+* [[Modules]]
+## User Interface
