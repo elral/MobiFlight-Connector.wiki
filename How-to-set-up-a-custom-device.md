@@ -29,7 +29,7 @@ To get your new defined board recognized from the connector, for each supported 
 * change `"MobiFlightType": "Mobiflight Template Mega"` -> **ERKLÄRUNG** siehe oben
 * change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` -> **ERKLÄRUNG**
 
-**es fehlt noch ERKLÄRUNG device.json**
+**es fehlt noch device.json**
 
 Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
 
@@ -38,3 +38,6 @@ Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex
 Test flashing and definition of custom devices within the connector.
 
 ## Setting up your custom firmware
+
+See all hints in the files. More explanations will come.
+See also the examples for the GNC255 for one custom class and KAV's FCU and EFIS Display for two customer classes.
