@@ -23,18 +23,22 @@ Now it's time to test all these settings. Open a teminal window in PlatformIO an
 
 ## Setting up the connector files
 
-### board.json files
+### custom.board.json files
 
 To get your new defined board recognized from the connector, for each supported board a board.json file has to be set up. Within the copied folder is a sub folder named `connector_files`. Rename both board.json files to your needs. It should be like `YourName_YourDevice_board.board.json`. Both files (or just one if only one board should be supported) must be modified:
 * change `"FirmwareBaseName": "mobiflight_template_raspberrypico"` to your defined environment, see point 6.
 * change `"FriendlyName": "Mobiflight Template Mega"` to your needs. This will show up as name of the board in the Mobiflight Modules. This can be get overwritten within this dialog.
 * change `"MobiFlightType": "Mobiflight Template Mega"` to the type you have defined in the `YourChangedName_platformio.ini` under 6.V. This **must** match the Type you have defined under 6.V. Otherwise the connector will not find your custom board!
 * change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` to your custom device type(s). If only one type is supported, delete the second entry. These definitions are used to filter the list of custom devices which are under `/devices` are available, so only custom devices can be added which fit to the custom firmware. This/these entry(ies) must match `"Type": "MOBIFLIGHT_TEMPLATE"` within the `.device.json` file.
+* delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So this pins would be deleted in this board.json file and would not be in the list of pins in your device.json file (see below).
 
-### device.json files
-**es fehlt noch device.json**
+### custom.device.json files
+Pro device ein File, definiert die messages, definiert den Typ der geprüft werden sollte...
+1. "Type": "MOBIFLIGHT_TEMPLATE" must match ...
+2. Pins ...
+3. Message Types ...
 
-### all .json files
+### All .json files
 1. Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
 2. Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder within the file explorer.
 
