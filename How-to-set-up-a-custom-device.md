@@ -25,8 +25,8 @@ Now it's time to test all these settings. Open a teminal window in PlatformIO an
 
 To get your new defined board recognized from the connector, for each supported board a board.json file has to be set up. Within the copied folder is a sub folder named `connector_files`. Rename both board.json files to your needs. It should be like `YourName_YourDevice_board.board.json`. Both files (or just one if only one board should be supported) must be modified:
 * change `"FirmwareBaseName": "mobiflight_template_raspberrypico"` to your defined environment, see point 6.
-* change `"FriendlyName": "Mobiflight Template Mega"` -> **ERKLÄRUNG**
-* change `"MobiFlightType": "Mobiflight Template Mega"` -> **ERKLÄRUNG** siehe oben
+* change `"FriendlyName": "Mobiflight Template Mega"` to your needs. This will show up as name of the board in the Mobiflight Modules. This can be get overwritten within this dialog.
+* change `"MobiFlightType": "Mobiflight Template Mega"` This **must** match the Type you have defined under 6.V. Otherwise the connector will not find your custom board!
 * change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` -> **ERKLÄRUNG**
 
 **es fehlt noch device.json**
