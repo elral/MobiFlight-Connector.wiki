@@ -3,6 +3,8 @@ If not, it is the right time to do this.
 Next clone the firmware reposority and create a new branch for your custom device.
 Follow the next steps carefully!
 
+## Preparing the firmware
+
 1. A new folder under `/CustomDevices` is required. The foldername should be your (company)Name. This helps to have a better overview between multiple custom device from different users.
 2. Copy the `_template` folder into your newly created folder from step 1 and rename this folder to your device name.
 3. Rename `MyCustomClass.cpp` and `MyCustomClass.h` to a name which fits to your custom device.
@@ -19,11 +21,20 @@ Follow the next steps carefully!
 
 Now it's time to test all these settings. Open a teminal window in PlatformIO and type `pio run`. This will compile all environments defined in `platformio.ini` including your newly defined environments. If everything is setup correct, no failure should be reported.
 
+## Setting up the connector files
+
 To get your new defined board recognized from the connector, for each supported board a board.json file has to be set up. Within the copied folder is a sub folder named `connector_files`. Rename both board.json files to your needs. It should be like `YourName_YourDevice_board.board.json`. Both files (or just one if only one board should be supported) must be modified:
 * change `"FirmwareBaseName": "mobiflight_template_raspberrypico"` to your defined environment, see point 6.
-* change `"FriendlyName": "Mobiflight Template Mega"`
-* change `"MobiFlightType": "Mobiflight Template Mega"` -> ERKLÄRUNG siehe oben
-* change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` -> ERKLÄRUNG
+* change `"FriendlyName": "Mobiflight Template Mega"` -> **ERKLÄRUNG**
+* change `"MobiFlightType": "Mobiflight Template Mega"` -> **ERKLÄRUNG** siehe oben
+* change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` -> **ERKLÄRUNG**
 
-es fehlt noch:
-* device.json
+**es fehlt noch ERKLÄRUNG device.json**
+
+Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
+
+Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder within the file explorer.
+
+Test flashing and definition of custom devices within the connector.
+
+## Setting up your custom firmware
