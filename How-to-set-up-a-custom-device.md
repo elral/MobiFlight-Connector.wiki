@@ -13,13 +13,17 @@ Follow the next steps carefully!
   * rename each required environment from `[env:mobiflight_template_mega]` to your custom device. It should be like `[env:YourName_YourCustomDevice_board]`
   * change `-I./CustomDevices/_template` under `build_flags` to your choosed folder name for all environments.
   * change `+<../CustomDevices/_template>` under `build_src_filter` to your choosed folder name for all environments.
-  * change `'-DMOBIFLIGHT_TYPE="Mobiflight Template Mega"'` to your needs. It should be like `'-DMOBIFLIGHT_TYPE="YourName YourDevice board"'`. This is important and this must match with "MobiFlightType" within the .json files (see below)
+  * change `'-DMOBIFLIGHT_TYPE="Mobiflight Template Mega"'` to your needs. It should be like `'-DMOBIFLIGHT_TYPE="YourName_YourDevice_board"'`. This is important and this must match with "MobiFlightType" within the .json files (see below)
 7. Adapt the `platformio.ini`:
   * add your `YourChangedName_platformio.ini` under `extra_configs =` with the complete path, like `./CustomDevices/YourFolderName/YourDeviceNameFolder/YourChangedName_platformio.ini`
 
 Now it's time to test all these settings. Open a teminal window in PlatformIO and type `pio run`. This will compile all environments defined in `platformio.ini` including your newly defined environments. If everything is setup correct, no failure should be reported.
 
+To get your new defined board recognized from the connector, for each supported board a board.json file has to be set up. Within the copied folder is a sub folder named `connector_files`. Rename both board.json files to your needs. It should be like `YourName_YourDevice_board.board.json`. Both files (or just one if only one board should be supported) must be modified:
+* change `"FirmwareBaseName": "mobiflight_template_raspberrypico"` to your defined environment, see point 6.
+* change `"FriendlyName": "Mobiflight Template Mega"`
+* change `"MobiFlightType": "Mobiflight Template Mega"` -> ERKLÄRUNG siehe oben
+* change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` -> ERKLÄRUNG
+
 es fehlt noch:
-* board.json
 * device.json
-* mobiflight_type
