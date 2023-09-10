@@ -7,7 +7,7 @@ Follow the next steps carefully!
 2. Copy the `_template` folder into your newly created folder from step 1 and rename this folder to your device name.
 3. Rename `MyCustomClass.cpp` and `MyCustomClass.h` to a name which fits to your custom device.
 4. Rename `MyCustomDevice_platformio.ini` to a name which fits to your custom device (see step 3) but keep `_platformio.ini`.
-5. Adapt the include path's from `MyCustomClass.cpp`, `MFCustomDevice.h` and `MFCustomDevice.cpp` from `#include MyCustomClass.h` to `#include YourChangedName.h`
+5. Change the include path's from `MyCustomClass.cpp`, `MFCustomDevice.h` and `MFCustomDevice.cpp` from `#include MyCustomClass.h` to `#include YourChangedName.h`
 6. Adapt the `YourChangedName_platformio.ini`:
   * Decide which board should be supported. The _template is set up for the Mega and Pico. Is one of them is not needed, delete this part which is called in the following _environment_.
   * rename each required environment from `[env:mobiflight_template_mega]` to your custom device. It should be like `[env:YourName_YourCustomDevice_board]`
