@@ -55,12 +55,17 @@ If you are done, it should look like this:
 ### Testing
 Now it's a good point to test everything you have set up. The existing firmware itself will do nothing, but you can check if your new custom board will show up under the Mobiflight Modules dialog if flashing the firmware to your new board. Additionally you can check if your custom device could be choosed and gets uploaded to your board.
 A new Mega w/o firmware is connected:
+
 ![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/2405e6c3-a7a2-4a9f-a92f-d9e9e09dd818)
+
 In the list of firmwares there should be an entry which matches `'-DMOBIFLIGHT_TYPE="YourName_YourDevice_board"'` from `YourChangedName_platformio.ini`.
 Choose this entry and your firmware gets uploaded.
 After this step you should be able to add a custom device.
+
 ![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/a9962c33-fd1c-4802-a185-ea0ad809fdf6)
+
 For each `YourName.YourDevice.device.json` a list item with `"Type": "YourName_YourDevice"` should show up. Choose one of them and check if all pins will show up. If you have more than one custom device defined test this with all of them.
+
 ![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/df5724a3-54d1-48be-b196-f0d2f7ba1efa)
 
 
