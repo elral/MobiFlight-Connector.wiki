@@ -7,16 +7,17 @@ Follow the next steps carefully!
 
 1. A new folder under `/CustomDevices` is required. The foldername should be your (company)Name. This helps to have a better overview between multiple custom device from different users.
 2. Copy the `_template` folder into your newly created folder from step 1 and rename this folder to your device name.
-3. Rename `MyCustomClass.cpp` and `MyCustomClass.h` to a name which fits to your custom device.
-4. Rename `MyCustomDevice_platformio.ini` to a name which fits to your custom device (see step 3) but keep `_platformio.ini`, e.g. `YourChangedName_platformio.ini`
-5. Change the include path's from `MyCustomClass.cpp`, `MFCustomDevice.h` and `MFCustomDevice.cpp` from `#include MyCustomClass.h` to `#include YourChangedName.h`
-6. Adapt the `YourChangedName_platformio.ini`:
+3. Do **not** rename `MFCustomDevice.cpp/.h` as these filenames are required from the existing code.
+4. Rename `MyCustomClass.cpp` and `MyCustomClass.h` to a name which fits to your custom device.
+5. Rename `MyCustomDevice_platformio.ini` to a name which fits to your custom device (see step 3) but keep `_platformio.ini`, e.g. `YourChangedName_platformio.ini`
+6. Change the include path's from `MyCustomClass.cpp`, `MFCustomDevice.h` and `MFCustomDevice.cpp` from `#include MyCustomClass.h` to `#include YourChangedName.h`
+7. Adapt the `YourChangedName_platformio.ini`:
    1. Decide which board should be supported. The _template is set up for the Mega and Pico. Is one of them is not needed, delete this part which is called in the following _environment_.
    2. rename each required environment from `[env:mobiflight_template_mega]` to your custom device. It should be like `[env:YourName_YourCustomDevice_board]`
    3. change `-I./CustomDevices/_template` under `build_flags` to your choosed folder name for all environments.
    4. change `+<../CustomDevices/_template>` under `build_src_filter` to your choosed folder name for all environments.
    5. change `'-DMOBIFLIGHT_TYPE="Mobiflight Template Mega"'` to your needs. It should be like `'-DMOBIFLIGHT_TYPE="YourName_YourDevice_board"'`. This is important and this must match with "MobiFlightType" within the .json files (see below)
-7. Adapt the `platformio.ini`:
+8. Adapt the `platformio.ini`:
    1. add your `YourChangedName_platformio.ini` under `extra_configs =` with the complete path, like `./CustomDevices/YourFolderName/YourDeviceNameFolder/YourChangedName_platformio.ini`
 
 Now it's time to test all these settings. Open a teminal window in PlatformIO and type `pio run`. This will compile all environments defined in `platformio.ini` including your newly defined environments. If everything is setup correct, no failure should be reported.
@@ -33,15 +34,17 @@ To get your new defined board recognized from the connector, for each supported 
 * delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So this pins would be deleted in this board.json file and would not be in the list of pins in your device.json file (see below).
 
 ### custom.device.json files
-Pro device ein File, definiert die messages, definiert den Typ der geprüft werden sollte...
-1. "Type": "MOBIFLIGHT_TEMPLATE" must match ...
-2. Pins ...
-3. Message Types ...
+For each custom device which will be supported a device.json file has to be setup. For the first one rename `mobiflight.template.device.json` to e.g. `YourName.YourDevice.device.json` and change the entries to your needs:
+1. `"Type": "MOBIFLIGHT_TEMPLATE"` must match one of the definitions from `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` (only two ore more entires if you support two or more custom devices) within the board.json file you have set up. This information is part of of the complete definition of the custom device which is strored in the EEPROM. Additionally check this in your code within `MFCustomDevice.cpp` to prevent that a wrong custom device gets loaded which is not supported from your software. See the example in `MFCustomDevice.cpp` which got copied in the steps before.
+Within MFCustomDevice.cpp is an example, how to read this information from the EEPROM.
+2. Define all pins you require for your device. These pins with the hints will show up in the dialog from the UI if you add a custom device to your configuration. Within MFCustomDevice.cpp the pins will be read from the EEPROM for your further use. There is an example in this file how to do this.
+3, Define all messages you need for your custom device. These messages can be choosen within the output ConfigWizard under the display tab to choose which value will be sent to which message type. The description entry will also show up to give additional hints what the user should choose.
 
 ### All .json files
 1. Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
 2. Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder within the file explorer.
 
+### Testing
 Test flashing and definition of custom devices within the connector.
 
 ## Setting up your custom firmware
