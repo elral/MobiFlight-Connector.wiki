@@ -31,7 +31,7 @@ To get your new defined board recognized from the connector, for each supported 
 * change `"FriendlyName": "Mobiflight Template Mega"` to your needs. This will show up as name of the board in the Mobiflight Modules. This can be get overwritten within this dialog.
 * change `"MobiFlightType": "Mobiflight Template Mega"` to the type you have defined in the `YourChangedName_platformio.ini` under 6.V. This **must** match the Type you have defined under 6.V. Otherwise the connector will not find your custom board!
 * change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` to your custom device type(s). If only one type is supported, delete the second entry. These definitions are used to filter the list of custom devices which are under `/devices` are available, so only custom devices can be added which fit to the custom firmware. This/these entry(ies) must match `"Type": "MOBIFLIGHT_TEMPLATE"` within the `.device.json` file.
-* delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So this pins would be deleted in this board.json file and would not be in the list of pins in your device.json file (see below).
+* delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So these pins would be deleted in this board.json file and would not be in the list of required pins in your device.json file (see below).
 
 ### custom.device.json files
 For each custom device which will be supported a device.json file has to be setup. For the first one rename `mobiflight.template.device.json` to e.g. `YourName.YourDevice.device.json` and change the entries to your needs:
@@ -45,9 +45,18 @@ Within MFCustomDevice.cpp is an example, how to read this information from the E
 2. Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder within the file explorer.
 
 ### Testing
-Test flashing and definition of custom devices within the connector.
+Now it's a good point to test everything you have set up. The existing firmware itself will do nothing, but you can check if your new custom board will show up under the Mobiflight Modules dialog if flashing the firmware to your new board. Additionally you can check if your custom device could be choosed and gets uploaded to your board.
+A new Mega w/o firmware is connected:
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/2405e6c3-a7a2-4a9f-a92f-d9e9e09dd818)
+In the list of firmwares there should be an entry which matches `'-DMOBIFLIGHT_TYPE="YourName_YourDevice_board"'` from `YourChangedName_platformio.ini`.
+Choose this entry and your firmware gets uploaded.
+After this step you should be able to add a custom device.
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/a9962c33-fd1c-4802-a185-ea0ad809fdf6)
+For each `YourName.YourDevice.device.json` a list item with `"Type": "YourName_YourDevice"` should show up. Choose one of them and check if all pins will show up. If you have more than one custom device defined test this with all of them.
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/df5724a3-54d1-48be-b196-f0d2f7ba1efa)
+
 
 ## Setting up your custom firmware
 
-See all hints in the files. More explanations will come.
-See also the examples for the GNC255 for one custom class and KAV's FCU and EFIS Display for two customer classes.
+See all hints in the files. It is also a good idea to check how the examples are set up. The basic GNC255 custom device supports an 256x128 OLED, so just one custom device is supported. The custom device for the FCU and EFIS display from KAV simulation supports two different devices, so it'S a god example how to set up two ore more supprted devices.
+
