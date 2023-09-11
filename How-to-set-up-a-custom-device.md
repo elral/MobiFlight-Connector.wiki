@@ -20,7 +20,12 @@ Follow the next steps carefully!
 8. Adapt the `platformio.ini`:
    1. add your `YourChangedName_platformio.ini` under `extra_configs =` with the complete path, like `./CustomDevices/YourFolderName/YourDeviceNameFolder/YourChangedName_platformio.ini`
 
+If you are done, it should look like this:
+
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/ba00eb9c-382c-4b28-8837-92d020c225cc)
+
 Now it's time to test all these settings. Open a teminal window in PlatformIO and type `pio run`. This will compile all environments defined in `platformio.ini` including your newly defined environments. If everything is setup correct, no failure should be reported.
+If you want only to compile your new environment, type `pio run -e YourName_YourCustomDevice_board` (see 7.ii).
 
 ## Setting up the connector files
 
@@ -42,7 +47,10 @@ Within MFCustomDevice.cpp is an example, how to read this information from the E
 
 ### All .json files
 1. Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
-2. Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder within the file explorer.
+2. Copy firmware from `.pio/build/YourEnvironmentName/YourEnvironmentName_0_0_1.hex` or/and `.uf2` to `/firmware` folder. You can do a right click on the .hex or .uf2 file and choose "Reveal in File Explorer" to open the folder with the file explorer.
+If you are done, it should look like this:
+
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/aaa3807a-a5d7-4714-8851-7fe04ec56485)
 
 ### Testing
 Now it's a good point to test everything you have set up. The existing firmware itself will do nothing, but you can check if your new custom board will show up under the Mobiflight Modules dialog if flashing the firmware to your new board. Additionally you can check if your custom device could be choosed and gets uploaded to your board.
