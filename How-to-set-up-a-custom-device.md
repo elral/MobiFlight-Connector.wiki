@@ -71,5 +71,5 @@ For each `YourName.YourDevice.device.json` a list item with `"Type": "YourName_Y
 
 ## Setting up your custom firmware
 
-See all hints in the files. It is also a good idea to check how the examples are set up. The basic GNC255 custom device supports an 256x128 OLED, so just one custom device is supported. The custom device for the FCU and EFIS display from KAV simulation supports two different devices, so it'S a god example how to set up two ore more supprted devices.
+See all hints in the files. It is also a good idea to check how the examples are set up. The basic GNC255 custom device supports an 256x128 OLED, so just one custom class is supported. The custom device for the FCU and EFIS display from KAV simulation supports two different classes, so it's a good example how to set up two ore more supprted devices.
 
