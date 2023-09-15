@@ -1,6 +1,7 @@
 First of all, it is assumed that you have properbly installed PlatformIO under VSCode.
 If not, it is the right time to do this.
 Next clone the firmware reposority and create a new branch for your custom device.
+Once this is done, type `pio run` in the terminal window. This will download all existing Custom Devices into the folder `./CustomDevices` and compile each environment definded in the `platformio.ini`. This has to be done just ones. On each next compile this folder get's updated.
 Follow the next steps carefully!
 
 ## Preparing the firmware
@@ -36,7 +37,7 @@ To get your new defined board recognized from the connector, for each supported 
 * change `"FriendlyName": "Mobiflight Template Mega"` to your needs. This will show up as name of the board in the Mobiflight Modules. This can be get overwritten within this dialog.
 * change `"MobiFlightType": "Mobiflight Template Mega"` to the type you have defined in the `YourChangedName_platformio.ini` under 6.V. This **must** match the Type you have defined under 6.V. Otherwise the connector will not find your custom board!
 * change `"CustomDeviceType": ["MOBIFLIGHT_TEMPLATE","MOBIFLIGHT_TEMPLATE"]` to your custom device type(s). If only one type is supported, delete the second entry. These definitions are used to filter the list of custom devices which are under `/devices` are available, so only custom devices can be added which fit to the custom firmware. This/these entry(ies) must match `"Type": "MOBIFLIGHT_TEMPLATE"` within the `.device.json` file.
-* delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So these pins would be deleted in this board.json file and would not be in the list of required pins in your device.json file (see below).
+(* delete/adapt the list of pins if required. E.g. if you have setup an OLED with hardware SPI connection, the pins are predefined by the processor. So these pins would be deleted in this board.json file and would not be in the list of required pins in your device.json file (see below).) -> TBD
 
 ### custom.device.json files
 For each custom device which will be supported a device.json file has to be setup. For the first one rename `mobiflight.template.device.json` to e.g. `YourName.YourDevice.device.json` and change the entries to your needs:
