@@ -45,6 +45,7 @@ For each custom device which will be supported a device.json file has to be setu
 Within MFCustomDevice.cpp is an example, how to read this information from the EEPROM.
 2. Define all pins you require for your device. These pins with the hints will show up in the dialog from the UI if you add a custom device to your configuration. Within MFCustomDevice.cpp the pins will be read from the EEPROM for your further use. There is an example in this file how to do this.
 3. Define all messages you need for your custom device. These messages can be choosen within the output ConfigWizard under the display tab to choose which value will be sent to which message type. The description entry will also show up to give additional hints what the user should choose.
+4. Rename "Label": "Mobiflight's template", to your needs. This label will show up if you add a custom device within the connector
 
 ### All .json files
 1. Copy the `xy.board.json` files to the `/Boards` folder and the `xy.device.json` files to `/Devices`. Both folders are subfolders from your Mobiflight installation.
