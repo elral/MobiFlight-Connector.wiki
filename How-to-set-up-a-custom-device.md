@@ -75,3 +75,6 @@ For each `YourName.YourDevice.device.json` a list item with `"Type": "YourName_Y
 
 See all hints in the files. It is also a good idea to check how the examples are set up. The basic GNC255 custom device supports an 256x128 OLED, so just one custom class is supported. The custom device for the FCU and EFIS display from KAV simulation supports two different classes, so it's a good example how to set up two ore more supprted devices.
 
+## Overview how the json files are related
+
+![image](https://github.com/elral/MobiFlight-Connector/assets/3263285/aad2eda2-ab9c-4db8-b201-b96b21b8bf6e)
